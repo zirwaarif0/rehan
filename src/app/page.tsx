@@ -1,103 +1,75 @@
-import Image from "next/image";
+"use client";
+import { useState } from "react";
 
-export default function Home() {
+export default function Page() {
+  const [section, setSection] = useState<"home" | "about" | "contact">("home");
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen bg-gray-50 text-gray-800">
+      {/* Navbar */}
+      <nav className="bg-blue-700 text-white p-4 flex justify-center gap-6 shadow-md">
+        <button
+          onClick={() => setSection("home")}
+          className={`hover:underline ${section === "home" && "font-bold underline"}`}
+        >
+          Home
+        </button>
+        <button
+          onClick={() => setSection("about")}
+          className={`hover:underline ${section === "about" && "font-bold underline"}`}
+        >
+          About
+        </button>
+        <button
+          onClick={() => setSection("contact")}
+          className={`hover:underline ${section === "contact" && "font-bold underline"}`}
+        >
+          Contact
+        </button>
+      </nav>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* Home Section */}
+      {section === "home" && (
+        <div className="text-center mt-10">
+          <img
+            src="/banner.jpg"
+            alt="School Banner"
+            className="w-full max-h-96 object-cover rounded-lg shadow mb-8"
+          />
+          <h1 className="text-4xl font-bold mb-3 text-blue-700">
+            Welcome to Bright Future School 🏫
+          </h1>
+          <p className="text-gray-700 max-w-2xl mx-auto">
+            Empowering students with knowledge, creativity, and discipline to achieve excellence.
+          </p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+      )}
+
+      {/* About Section */}
+      {section === "about" && (
+        <div className="text-center mt-10">
+          <h1 className="text-3xl font-bold mb-3 text-blue-700">About Our School</h1>
+          <p className="text-gray-700 max-w-2xl mx-auto mb-6">
+            Bright Future School has been providing quality education for over 10 years.
+            Our focus is on holistic learning and development of every student.
+          </p>
+          <img
+            src="/school2.jpeg"
+            alt="Student"
+            className="mx-auto w-96 rounded-lg shadow"
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        </div>
+      )}
+
+      {/* Contact Section */}
+      {section === "contact" && (
+        <div className="text-center mt-10">
+          <h1 className="text-3xl font-bold mb-3 text-blue-700">Contact Us</h1>
+          <p className="text-gray-700">📍 Address: Bright Future School, Lahore</p>
+          <p className="text-gray-700">📞 Phone: +92 300 1234567</p>
+          <p className="text-gray-700">✉️ Email: info@brightfuture.edu.pk</p>
+        </div>
+      )}
     </div>
   );
 }
